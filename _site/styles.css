@@ -1,0 +1,81 @@
+/* 1. Import the Geo font at the very top of your file */
+@import url('https://fonts.googleapis.com/css2?family=Geo:ital@0;1&display=swap');
+
+/* 2. Apply it globally to the body and headers */
+body, 
+h1, h2, h3, h4, h5, h6, 
+.navbar, 
+.btn {
+  font-family: 'Geo', sans-serif !important;
+}
+
+body, 
+.quarto-container, 
+#quarto-content,
+main {
+  background-color: #000000 !important;
+}
+
+.navbar .navbar-brand, 
+.navbar .navbar-nav .nav-link,
+.navbar .nav-link {
+  color: #2ADB31 !important;
+}
+
+/* Handle the color when you hover over the links */
+.navbar .navbar-nav .nav-link:hover,
+.navbar .nav-link:hover {
+  color: #2ADB31 !important;
+  opacity: 0.8;
+}
+
+/* Ensures the button row behaves nicely on smaller screens */
+@media (max-width: 576px) {
+  .layout-btn-row {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 10%;
+  }
+}
+
+/* Subtle hover animation for your buttons */
+.btn-outline-light {
+  transition: all 0.3s ease;
+}
+
+/* Custom hover effect for the homepage action buttons */
+.layout-btn-row .btn-outline-light:hover {
+  background-color: #2ADB31 !important;
+  color: #000000 !important;
+  border-color: #2ADB31 !important;
+}
+
+/* Styling for the random scatter deck */
+.scatter-btn {
+  transition: transform 0.2s ease, background-color 0.3s ease !important;
+  z-index: 10;
+}
+
+/* Inherit your global green hover background but add a tiny pop out effect */
+.scatter-btn:hover {
+  background-color: #2ADB31 !important;
+  color: #000000 !important;
+  border-color: #2ADB31 !important;
+  transform: scale(1.08);
+  z-index: 100; /* Ensures the hovered button always stays on top of others */
+}
+
+/* Ensure the vertical layout buttons stretch uniformly and transition smoothly */
+.reference-btn {
+  text-align: left; /* Aligns text neatly to the left inside the wide buttons */
+  padding-left: 1.5rem;
+  transition: all 0.3s ease !important;
+}
+
+/* Connects your custom neon green hover mechanics to the reference deck */
+.reference-btn:hover {
+  background-color: #2ADB31 !important;
+  color: #000000 !important;
+  border-color: #2ADB31 !important;
+  transform: translateX(5px); /* Gives a subtle "slide-right" pop on hover */
+}

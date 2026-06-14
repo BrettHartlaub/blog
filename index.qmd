@@ -1,0 +1,37 @@
+---
+title: "Home"
+page-layout: full
+---
+
+::: {.text-center}
+
+![](images/header.jpg){width="350px" style="margin-top: 2rem; border: none; box-shadow: none;"}
+
+<blockquote class="blockquote" style="margin-top: 1.5rem; font-style: italic; color: #aaa; border-left: none;">
+"You must open your mind to the possibility of absolutely anything."
+</blockquote>
+
+:::
+
+<br>
+
+<div class="text-center" style="max-width: 650px; margin: 0 auto; padding: 0 1rem;">
+
+### Welcome to Frank's Blog
+
+Hello, my name is Brett, and this is my blog. The purpose this project is to interject my thoughts and theories on the UFO phenomenon into the zietgeist. I have always felt a divine force pulling me towards this issue and as fascinating as it is, we should focus more on the certain possibility that is is in fact, real. Please explore my web page with an open mind and enjoy the content it has to offer. Thank you, and always remember the search for the truth is never ending. 
+
+
+<br>
+
+::: {.d-flex .justify-content-center .gap-3 .layout-btn-row}
+
+[<i class="bi bi-journal-text"></i> View Posts](posts.qmd){.btn .btn-outline-light .btn-lg role="button"}
+
+
+[<i class="bi bi-bookmark"></i> References](references.qmd){.btn .btn-outline-light .btn-lg role="button"}
+
+:::
+
+
+

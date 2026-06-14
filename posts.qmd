@@ -1,0 +1,141 @@
+---
+title: ""
+page-layout: full
+---
+
+<canvas id="starfield" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></canvas>
+
+::: {.text-center}
+
+![](images/header2.jpg){width="400px" style="margin-top: 2rem; margin-bottom: 2.5rem; border: none; box-shadow: none; position: relative; z-index: 10;"}
+
+:::
+
+<div id="scatter-canvas" style="position: relative; width: 100%; min-height: 70vh; overflow: hidden;">
+
+  <a href="posts_content/post-one.qmd" class="btn btn-outline-light scatter-btn" role="button">
+    <i class="bi bi-eye"></i> Levitating saints and the conciousness connection
+  </a>
+  
+  <a href="posts_content/post-two.qmd" class="btn btn-outline-light scatter-btn" role="button">
+    <i class="bi bi-search"></i> Bob Lazar is telling the truth, or is he?
+  </a>
+  
+  <a href="posts_content/post-three.qmd" class="btn btn-outline-light scatter-btn" role="button">
+    <i class="bi bi-eye"></i> The extratempestrial model
+  </a>
+
+  <a href="posts_content/post-four.qmd" class="btn btn-outline-light scatter-btn" role="button">
+    <i class="bi bi-search"></i> 3 outstanding Wisconsin UAP sightings
+  </a>
+
+</div>
+
+<script>
+window.addEventListener("load", function() {
+  const container = document.getElementById("scatter-canvas");
+  const buttons = document.querySelectorAll(".scatter-btn");
+  const starCanvas = document.getElementById("starfield");
+  const ctx = starCanvas.getContext("2d");
+  
+  function renderUniverse() {
+    // 1. DYNAMIC FULL-PAGE CANVAS RESIZING
+    // Force canvas absolute positioning coordinates
+    starCanvas.style.position = "absolute";
+    starCanvas.style.top = "0";
+    starCanvas.style.left = "0";
+    
+    // Find Quarto's outermost wrapping containers to read true pixel height
+    const gridContainer = document.querySelector('.quarto-page-container') || document.documentElement;
+    
+    // Calculate the maximum possible dimension threshold dynamically
+    const dynamicWidth = Math.max(document.body.clientWidth, window.innerWidth);
+    const dynamicHeight = Math.max(
+      document.body.scrollHeight, 
+      document.documentElement.scrollHeight,
+      gridContainer.scrollHeight
+    );
+    
+    // Hard-code the internal resolution matrix to match
+    starCanvas.width = dynamicWidth;
+    starCanvas.height = dynamicHeight;
+    
+    // Force CSS sizes to mirror the calculated pixels exactly
+    starCanvas.style.width = dynamicWidth + "px";
+    starCanvas.style.height = dynamicHeight + "px";
+
+    // 2. STAR GENERATOR MATH
+    ctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    ctx.fillStyle = "#ffffff";
+    
+    const numberOfStars = Math.floor((starCanvas.width * starCanvas.height) / 3000);
+    
+    for (let i = 0; i < numberOfStars; i++) {
+      const x = Math.random() * starCanvas.width;
+      const y = Math.random() * starCanvas.height;
+      const radius = Math.random() * Math.random() * 2.5 + 0.5;
+      
+      ctx.globalAlpha = Math.random() * 0.7 + 0.3;
+      
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. SMART BUTTON SCATTER
+    const canvasWidth = container.clientWidth;
+    const canvasHeight = container.clientHeight;
+    const placedBoxes = [];
+
+    buttons.forEach(button => {
+      button.style.position = "absolute";
+      button.style.zIndex = "10"; 
+      
+      const maxLeft = canvasWidth - button.offsetWidth - 20;
+      const maxHeight = canvasHeight - button.offsetHeight - 20;
+      
+      let randomLeft = 0;
+      let randomTop = 0;
+      let overlaps = true;
+      let attempts = 0;
+      
+      while (overlaps && attempts < 150) {
+        randomLeft = Math.max(10, Math.floor(Math.random() * maxLeft));
+        randomTop = Math.max(10, Math.floor(Math.random() * maxHeight));
+        
+        const currentBox = {
+          left: randomLeft,
+          right: randomLeft + button.offsetWidth,
+          top: randomTop,
+          bottom: randomTop + button.offsetHeight
+        };
+        
+        overlaps = placedBoxes.some(placedBox => {
+          return !(currentBox.right < placedBox.left || 
+                   currentBox.left > placedBox.right || 
+                   currentBox.bottom < placedBox.top || 
+                   currentBox.top > placedBox.bottom);
+        });
+        
+        attempts++;
+      }
+      
+      placedBoxes.push({
+        left: randomLeft,
+        right: randomLeft + button.offsetWidth,
+        top: randomTop,
+        bottom: randomTop + button.offsetHeight
+      });
+
+      button.style.left = randomLeft + "px";
+      button.style.top = randomTop + "px";
+    });
+  }
+
+  // Initial execution trigger after complete page asset layout validation
+  renderUniverse();
+  
+  // Cleanly re-render starscape boundaries if the viewport windows shift
+  window.addEventListener("resize", renderUniverse);
+});
+</script>

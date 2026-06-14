@@ -1,0 +1,37 @@
+---
+title: ""
+page-layout: full
+---
+
+::: {.text-center}
+
+<div style="margin-top: 3rem; margin-bottom: 2rem;">
+  <i class="bi bi-search" style="font-size: 3rem; color: #2ADB31;"></i>
+  <h2 style="margin-top: 1rem;">External References & Link Deck</h2>
+</div>
+
+:::
+
+<div class="d-flex flex-column align-items-center gap-3" style="max-width: 500px; margin: 3rem auto; padding: 0 1rem;">
+
+  <a href="https://www.war.gov/ufo/" target="_blank" class="btn btn-outline-light btn-lg w-100 reference-btn" role="button">
+    <i class="bi bi-search"></i> DOD Files
+  </a>
+
+  <a href="https://www.researchgate.net/publication/361103244_The_Extratempestrial_Model" target="_blank" class="btn btn-outline-light btn-lg w-100 reference-btn" role="button">
+    <i class="bi bi-search"></i> 'The Extratempestrial model' by Micheal P. Masters
+  </a>
+
+  <a href="https://en.wikipedia.org/wiki/Varginha_UFO_incident" target="_blank" class="btn btn-outline-light btn-lg w-100 reference-btn" role="button">
+    <i class="bi bi-search"></i> The Varginha Incident
+  </a>
+
+  <a href="https://www.aaro.mil/UAP-Cases/Official-UAP-Imagery/" target="_blank" class="btn btn-outline-light btn-lg w-100 reference-btn" role="button">
+    <i class="bi bi-search"></i> AARO UAP Images Dataset
+  </a>
+
+  <a href="https://quarto.org" target="_blank" class="btn btn-outline-light btn-lg w-100 reference-btn" role="button">
+    <i class="bi bi-cpu"></i> 'Communion' by Whitley Streiber
+  </a>
+
+</div>
